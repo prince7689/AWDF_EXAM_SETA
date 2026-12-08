@@ -17,15 +17,13 @@ export default function NavBar() {
       </Link>
       <div className="navbar-links">
         {!token && <Link to="/">Login</Link>}
+        <Link to="/book">Book Parcel</Link>
+        <Link to="/my-parcels">My Parcels</Link>
+        {role === 'agent' && <Link to="/agent">Agent Panel</Link>}
         {token && (
-          <>
-            <Link to="/book">Book Parcel</Link>
-            <Link to="/my-parcels">My Parcels</Link>
-            {role === 'agent' && <Link to="/agent">Agent Panel</Link>}
-            <button type="button" className="btn btn-secondary" onClick={handleLogout}>
-              Logout
-            </button>
-          </>
+          <button type="button" className="btn btn-secondary" onClick={handleLogout}>
+            Logout
+          </button>
         )}
       </div>
     </nav>
