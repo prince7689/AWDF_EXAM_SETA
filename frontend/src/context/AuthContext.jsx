@@ -1,4 +1,4 @@
-import { createContext, useContext, useState } from 'react';
+import { createContext, useCallback, useContext, useState } from 'react';
 
 const AuthContext = createContext(null);
 
@@ -16,19 +16,19 @@ export function AuthProvider({ children }) {
 
   const role = customer ? customer.role : null;
 
-  const login = (customerData, jwtToken) => {
+  const login = useCallback((customerData, jwtToken) => {
     setCustomer(customerData);
     setToken(jwtToken);
     localStorage.setItem('swiftparcel_customer', JSON.stringify(customerData));
     localStorage.setItem('swiftparcel_token', jwtToken);
-  };
+  }, []);
 
-  const logout = () => {
+  const logout = useCallback(() => {
     setCustomer(null);
     setToken(null);
     localStorage.removeItem('swiftparcel_customer');
     localStorage.removeItem('swiftparcel_token');
-  };
+  }, []);
 
   return (
     <AuthContext.Provider value={{ customer, token, role, login, logout }}>
