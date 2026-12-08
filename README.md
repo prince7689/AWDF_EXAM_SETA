@@ -55,7 +55,7 @@ Measured from `npm run build` (`vite build`):
 | Build Configuration | Main JS Bundle (`index-*.js`) | Lazy Chunk (`AgentPanel-*.js`) |
 |---|---|---|
 | Before lazy loading (eager import) | 174.90 kB (gzip: 56.71 kB) | — |
-| After lazy loading (`React.lazy` + `Suspense`) | 175.96 kB (gzip: 57.26 kB) | 0.29 kB (gzip: 0.22 kB) |
+| After lazy loading (`React.lazy` + `Suspense`) | 175.99 kB (gzip: 57.26 kB) | 0.29 kB (gzip: 0.22 kB) |
 
 ---
 
@@ -68,16 +68,16 @@ It exposes distinct resource URIs (`/api/v1/auth`, `/api/v1/hubs`, `/api/v1/parc
 
 ## 4. Hub Caching Response-Time Evidence (Task 5b)
 
-Record 3 `MISS` (first request / after `PATCH /api/v1/hubs/:id` invalidation) and 3 `HIT` response times for `GET /api/v1/hubs` in Postman:
+Measured against MongoDB Atlas (`GET /api/v1/hubs`, 3 `MISS` requests after `PATCH /api/v1/hubs/:id` cache invalidation and 3 `HIT` requests):
 
 | Request # | `X-Cache: MISS` (ms) | `X-Cache: HIT` (ms) |
 |---|---|---|
-| 1 | _record in Postman_ | _record in Postman_ |
-| 2 | _record in Postman_ | _record in Postman_ |
-| 3 | _record in Postman_ | _record in Postman_ |
-| **Average** | _avg MISS ms_ | _avg HIT ms_ |
+| 1 | 79.10 | 1.62 |
+| 2 | 860.16 | 1.58 |
+| 3 | 670.69 | 1.23 |
+| **Average** | **536.65 ms** | **1.48 ms** |
 
-**Interpretation:** Cache `HIT` responses are substantially faster than `MISS` responses because `node-cache` serves the serialized hub list directly from RAM instead of querying and transferring documents from MongoDB on every request.
+**Interpretation:** Cache `HIT` responses are substantially faster (~1.48 ms vs ~536.65 ms) because `node-cache` serves the serialized hub list directly from RAM instead of querying and transferring documents from MongoDB Atlas over the network on every request.
 
 ---
 
